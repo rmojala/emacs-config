@@ -1,8 +1,10 @@
 /auto-save-list/
 /bookmarks
 /eln-cache/
+/ghostel/
 /projects.eld
 /recentf.eld
 /straight/*
 !/straight/versions/
+/tramp
 /transient/

@@ -105,6 +105,7 @@ Ubuntu: sudo apt install ripgrep")))
 (use-package consult-denote
   ;; Enhance Denote with previews and more.
   :straight t
+
   :after denote
 
   :config
@@ -138,6 +139,28 @@ export NOTES_DIR=~/notes"))
   (dired-dwim-target t)
   (dired-free-space nil)
   (dired-kill-when-opening-new-dired-buffer t))
+
+(use-package ghostel
+  ;; Terminal emulator powered by libghostty.
+  :straight t
+
+  :bind
+  ("C-x m" . ghostel)
+
+  :custom
+  (ghostel-module-directory (locate-user-emacs-file "ghostel/")))
+
+(use-package ghostel-project
+  ;; Project integration for Ghostel. Ships inside the ghostel package.
+
+  :bind
+  (:map project-prefix-map
+        ("m" . ghostel-project)
+        ("M" . ghostel-project-list-buffers))
+
+  :config
+  (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
+  (add-to-list 'project-kill-buffer-conditions '(derived-mode . ghostel-mode)))
 
 (use-package magit
   :straight t

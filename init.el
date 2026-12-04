@@ -160,6 +160,7 @@ export NOTES_DIR=~/notes"))
 
   :config
   (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
+  ;; Have `project-kill-buffers' kill the project's terminals too
   (add-to-list 'project-kill-buffer-conditions '(derived-mode . ghostel-mode)))
 
 (use-package magit

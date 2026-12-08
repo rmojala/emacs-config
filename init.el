@@ -169,7 +169,19 @@ export NOTES_DIR=~/notes"))
   :straight t
 
   :bind
-  ("C-x g" . magit-status))
+  ("C-x g" . magit-status)
+
+  :config
+  ;; Always show recent commits in the status buffer. By default they are
+  ;; shown only when there are no unpushed commits.
+  (magit-add-section-hook 'magit-status-sections-hook
+                          #'magit-insert-unpushed-to-upstream
+                          #'magit-insert-unpushed-to-upstream-or-recent
+                          'replace)
+  (magit-add-section-hook 'magit-status-sections-hook
+                          #'magit-insert-recent-commits
+                          #'magit-insert-unpushed-to-upstream
+                          t))
 
 (use-package marginalia
   ;; Adds marginalia to minibuffer completions.

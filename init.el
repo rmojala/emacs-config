@@ -172,8 +172,8 @@ export NOTES_DIR=~/notes"))
   ("C-x g" . magit-status)
 
   :config
-  ;; Always show recent commits in the status buffer. By default they are
-  ;; shown only when there are no unpushed commits.
+  ;; Always show recent commits. By default they are shown only when
+  ;; there are no unpushed commits.
   (magit-add-section-hook 'magit-status-sections-hook
                           #'magit-insert-unpushed-to-upstream
                           #'magit-insert-unpushed-to-upstream-or-recent
@@ -181,7 +181,9 @@ export NOTES_DIR=~/notes"))
   (magit-add-section-hook 'magit-status-sections-hook
                           #'magit-insert-recent-commits
                           #'magit-insert-unpushed-to-upstream
-                          t))
+                          t)
+  ;; Show the recent commits section expanded initially.
+  (add-to-list 'magit-section-initial-visibility-alist '(recent . show)))
 
 (use-package marginalia
   ;; Adds marginalia to minibuffer completions.

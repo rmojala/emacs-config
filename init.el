@@ -8,15 +8,23 @@
 
 ;; External executables expected on PATH:
 ;;
-;; fd     Used by `consult-fd' (called fdfind on Ubuntu).
-;; git    Used by straight.el to fetch packages and by Magit.
-;; rg     Used by `consult-ripgrep'.
-;; xclip  Clipboard integration in terminal Emacs.
+;; c++     Builds tree-sitter grammars.
+;; cc      Builds tree-sitter grammars.
+;; fd      Used by `consult-fd' (called fdfind on Ubuntu).
+;; git     Used to fetch packages and tree-sitter grammars.
+;; pandoc  Used by `markdown-ts-convert'.
+;; rg      Used by `consult-ripgrep'.
+;; xclip   Clipboard integration in terminal Emacs.
 ;;
 ;; Install on Fedora:
-;;   sudo dnf install fd-find git ripgrep xclip
+;;   sudo dnf install fd-find gcc gcc-c++ git pandoc ripgrep xclip
 ;; Install on Ubuntu:
-;;   sudo apt install fd-find git ripgrep xclip
+;;   sudo apt install build-essential fd-find git pandoc ripgrep xclip
+
+;; Optional dependencies:
+;;
+;; LaTeX  Pandoc needs a LaTeX engine (pdflatex by default) to export
+;;        Markdown to PDF.
 
 (defvar bootstrap-version)
 (let ((bootstrap-file
@@ -184,6 +192,20 @@ export NOTES_DIR=~/notes"))
                           t)
   ;; Show the recent commits section expanded initially.
   (add-to-list 'magit-section-initial-visibility-alist '(recent . show)))
+
+(use-package markdown-ts-mode
+  ;; Built-in tree-sitter Markdown mode.
+
+  :mode "\\.md\\'"
+
+  :custom
+  ;; Always convert with pandoc, the only converter that does both
+  ;; HTML and PDF. Ask only for the output format.
+  (markdown-ts-default-converter '(nil . pandoc))
+
+  :config
+  ;; Extras: table of contents, export to HTML/PDF, spec links.
+  (require 'markdown-ts-mode-x))
 
 (use-package marginalia
   ;; Adds marginalia to minibuffer completions.
